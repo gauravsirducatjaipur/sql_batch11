@@ -141,3 +141,73 @@ FROM employees
 GROUP BY department
 HAVING AVG(salary) > 40000
 AND COUNT(*) > 5;
+
+
+
+Q11. Display the total number of employees in each job role.
+
+SELECT job_role, COUNT(*) AS total_employees
+FROM employees
+GROUP BY job_role;
+
+Q12. Display the average age of employees in each department.
+
+SELECT department, AVG(age) AS average_age
+FROM employees
+GROUP BY department;
+
+Q13. Display the highest experience in each city.
+
+SELECT city, MAX(experience) AS highest_experience
+FROM employees
+GROUP BY city;
+
+Q14. Display the total salary paid to male and female employees separately.
+
+SELECT gender, SUM(salary) AS total_salary
+FROM employees
+GROUP BY gender;
+
+Q15. Display departments having an average salary greater than 45000.
+
+SELECT department, AVG(salary) AS average_salary
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 45000;
+
+Q16. Display cities having fewer than 10 employees.
+
+SELECT city, COUNT(*) AS total_employees
+FROM employees
+GROUP BY city
+HAVING COUNT(*) < 10;
+
+Q17. Display the maximum and minimum salary for each job role.
+
+SELECT
+    job_role,
+    MAX(salary) AS maximum_salary,
+    MIN(salary) AS minimum_salary
+FROM employees
+GROUP BY job_role;
+
+Q18. Display the total number of employees having more than 5 years of experience in each department.
+
+SELECT department, COUNT(*) AS total_employees
+FROM employees
+WHERE experience > 5
+GROUP BY department;
+
+Q19. Display departments where the total salary expenditure is greater than 200000.
+
+SELECT department, SUM(salary) AS total_salary
+FROM employees
+GROUP BY department
+HAVING SUM(salary) > 200000;
+
+Q20. Display cities where the average employee age is greater than 30.
+
+SELECT city, AVG(age) AS average_age
+FROM employees
+GROUP BY city
+HAVING AVG(age) > 30;
