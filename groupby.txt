@@ -1,0 +1,143 @@
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY AUTO_INCREMENT,
+    emp_name VARCHAR(100) NOT NULL,
+    gender ENUM('Male', 'Female', 'Other'),
+    age INT,
+    department VARCHAR(50),
+    job_role VARCHAR(50),
+    city VARCHAR(50),
+    salary DECIMAL(10,2),
+    experience INT,
+    joining_date DATE
+);
+
+
+
+INSERT INTO employees
+(emp_name, gender, age, department, job_role, city, salary, experience, joining_date)
+VALUES
+('Rahul Sharma', 'Male', 25, 'IT', 'Developer', 'Jaipur', 35000, 2, '2023-01-10'),
+('Priya Singh', 'Female', 28, 'HR', 'HR Manager', 'Delhi', 45000, 5, '2020-03-15'),
+('Amit Kumar', 'Male', 30, 'IT', 'Senior Developer', 'Jaipur', 55000, 6, '2019-06-20'),
+('Neha Verma', 'Female', 24, 'Sales', 'Sales Executive', 'Mumbai', 28000, 1, '2024-02-12'),
+('Rohit Meena', 'Male', 32, 'Finance', 'Accountant', 'Kota', 40000, 7, '2018-05-11'),
+('Pooja Sharma', 'Female', 27, 'IT', 'Developer', 'Jaipur', 38000, 3, '2022-04-18'),
+('Karan Singh', 'Male', 29, 'Marketing', 'Marketing Executive', 'Delhi', 42000, 4, '2021-07-22'),
+('Sneha Jain', 'Female', 26, 'HR', 'HR Executive', 'Mumbai', 32000, 2, '2023-08-14'),
+('Vikas Yadav', 'Male', 35, 'Finance', 'Finance Manager', 'Ajmer', 65000, 10, '2016-09-05'),
+('Anjali Gupta', 'Female', 23, 'Sales', 'Sales Executive', 'Jaipur', 26000, 1, '2024-01-08'),
+
+('Mohit Agarwal', 'Male', 31, 'IT', 'Team Leader', 'Delhi', 60000, 7, '2018-11-19'),
+('Ritika Joshi', 'Female', 29, 'Marketing', 'Marketing Manager', 'Jaipur', 52000, 6, '2019-02-25'),
+('Deepak Saini', 'Male', 26, 'Sales', 'Sales Executive', 'Kota', 30000, 2, '2023-05-16'),
+('Kavita Sharma', 'Female', 34, 'Finance', 'Accountant', 'Delhi', 48000, 8, '2017-04-10'),
+('Arjun Rathore', 'Male', 28, 'IT', 'Developer', 'Mumbai', 40000, 4, '2021-03-12'),
+('Meena Kumari', 'Female', 30, 'HR', 'HR Manager', 'Ajmer', 50000, 7, '2018-08-20'),
+('Suresh Patel', 'Male', 27, 'Marketing', 'Marketing Executive', 'Jaipur', 33000, 3, '2022-06-14'),
+('Divya Mehta', 'Female', 25, 'IT', 'Tester', 'Delhi', 36000, 2, '2023-09-11'),
+('Manish Choudhary', 'Male', 36, 'Finance', 'Finance Manager', 'Mumbai', 70000, 12, '2014-10-15'),
+('Nisha Khan', 'Female', 28, 'Sales', 'Sales Manager', 'Kota', 46000, 5, '2020-12-01'),
+
+('Gaurav Joshi', 'Male', 24, 'IT', 'Developer', 'Jaipur', 32000, 1, '2024-03-18'),
+('Simran Kaur', 'Female', 32, 'Marketing', 'Marketing Manager', 'Delhi', 58000, 8, '2017-07-09'),
+('Rakesh Gupta', 'Male', 33, 'HR', 'HR Executive', 'Ajmer', 39000, 6, '2019-05-13'),
+('Komal Jain', 'Female', 26, 'Finance', 'Accountant', 'Jaipur', 37000, 3, '2022-11-21'),
+('Varun Bansal', 'Male', 29, 'Sales', 'Sales Executive', 'Mumbai', 34000, 4, '2021-01-17'),
+('Shweta Verma', 'Female', 31, 'IT', 'Senior Developer', 'Kota', 56000, 7, '2018-02-28'),
+('Nitin Sharma', 'Male', 27, 'Marketing', 'Marketing Executive', 'Delhi', 35000, 3, '2022-08-16'),
+('Aarti Singh', 'Female', 35, 'Finance', 'Finance Manager', 'Ajmer', 68000, 11, '2015-06-22'),
+('Rajesh Meena', 'Male', 23, 'Sales', 'Sales Executive', 'Jaipur', 25000, 1, '2024-05-10'),
+('Payal Gupta', 'Female', 29, 'HR', 'HR Executive', 'Mumbai', 36000, 4, '2021-09-14'),
+
+('Abhishek Jain', 'Male', 34, 'IT', 'Team Leader', 'Jaipur', 62000, 9, '2016-12-19'),
+('Monika Yadav', 'Female', 24, 'Sales', 'Sales Executive', 'Delhi', 27000, 1, '2024-04-08'),
+('Sanjay Kumar', 'Male', 38, 'Finance', 'Finance Manager', 'Kota', 75000, 14, '2012-03-15'),
+('Riya Sharma', 'Female', 27, 'IT', 'Tester', 'Ajmer', 37000, 3, '2022-07-12'),
+('Pankaj Saini', 'Male', 30, 'HR', 'HR Manager', 'Mumbai', 53000, 7, '2018-10-25'),
+('Isha Mehta', 'Female', 33, 'Marketing', 'Marketing Manager', 'Jaipur', 60000, 9, '2016-04-18'),
+('Ankit Verma', 'Male', 26, 'Sales', 'Sales Executive', 'Delhi', 31000, 2, '2023-06-20'),
+('Tanya Joshi', 'Female', 28, 'Finance', 'Accountant', 'Kota', 41000, 5, '2020-08-11'),
+('Ramesh Patel', 'Male', 37, 'IT', 'Senior Developer', 'Mumbai', 72000, 12, '2014-01-13'),
+('Sakshi Jain', 'Female', 25, 'HR', 'HR Executive', 'Jaipur', 33000, 2, '2023-10-16'),
+
+('Hemant Singh', 'Male', 32, 'Marketing', 'Marketing Executive', 'Ajmer', 43000, 6, '2019-11-12'),
+('Preeti Gupta', 'Female', 30, 'Sales', 'Sales Manager', 'Mumbai', 49000, 7, '2018-06-17'),
+('Ajay Sharma', 'Male', 28, 'Finance', 'Accountant', 'Delhi', 39000, 4, '2021-05-24'),
+('Kiran Meena', 'Female', 36, 'IT', 'Team Leader', 'Jaipur', 65000, 11, '2015-09-09'),
+('Tarun Agarwal', 'Male', 25, 'HR', 'HR Executive', 'Kota', 30000, 2, '2023-02-14'),
+('Bhavna Rathore', 'Female', 34, 'Marketing', 'Marketing Manager', 'Delhi', 62000, 10, '2015-12-21'),
+('Mukesh Yadav', 'Male', 29, 'Sales', 'Sales Executive', 'Ajmer', 35000, 4, '2021-08-18'),
+('Radhika Jain', 'Female', 27, 'Finance', 'Accountant', 'Mumbai', 38000, 3, '2022-05-19'),
+('Shubham Kumar', 'Male', 31, 'IT', 'Developer', 'Kota', 48000, 6, '2019-07-15'),
+('Nidhi Sharma', 'Female', 26, 'Sales', 'Sales Executive', 'Jaipur', 29000, 2, '2023-11-13');
+
+
+
+Q1. Display the total number of employees in each department.
+
+SELECT department, COUNT(*) AS total_employees
+FROM employees
+GROUP BY department;
+
+Q2. Display the average salary of employees in each department.
+
+SELECT department, AVG(salary) AS average_salary
+FROM employees
+GROUP BY department;
+
+Q3. Display the maximum salary in each department.
+
+SELECT department, MAX(salary) AS maximum_salary
+FROM employees
+GROUP BY department;
+
+Q4. Display the minimum salary in each department.
+
+SELECT department, MIN(salary) AS minimum_salary
+FROM employees
+GROUP BY department;
+
+Q5. Display the total salary expenditure of each department.
+
+SELECT department, SUM(salary) AS total_salary
+FROM employees
+GROUP BY department;
+
+Q6. Display the total number of male and female employees separately.
+
+SELECT gender, COUNT(*) AS total_employees
+FROM employees
+GROUP BY gender;
+
+Q7. Display the total number of employees in each city.
+
+SELECT city, COUNT(*) AS total_employees
+FROM employees
+GROUP BY city;
+
+Q8. Display the average salary and maximum experience in each department.
+
+SELECT
+    department,
+    AVG(salary) AS average_salary,
+    MAX(experience) AS maximum_experience
+FROM employees
+GROUP BY department;
+
+Q9. Display departments having more than 8 employees.
+
+SELECT department, COUNT(*) AS total_employees
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 8;
+
+Q10. Display departments where the average salary is greater than 40000 and the total number of employees is greater than 5.
+
+SELECT
+    department,
+    AVG(salary) AS average_salary,
+    COUNT(*) AS total_employees
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 40000
+AND COUNT(*) > 5;
