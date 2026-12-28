@@ -1,0 +1,355 @@
+parent
+   |
+   | parent_id (PK)
+   ↓
+student
+   |
+   | parent_id (FK)
+   ↓
+
+
+
+1. parent table
+
+CREATE TABLE parent (
+    parent_id INT PRIMARY KEY AUTO_INCREMENT,
+    parent_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(15) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    city VARCHAR(100) DEFAULT 'Delhi',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+| Column        | Constraint                  | Meaning                            |
+| ------------- | --------------------------- | ---------------------------------- |
+| `parent_id`   | `PRIMARY KEY`               | Unique identifier                  |
+| `parent_id`   | `AUTO_INCREMENT`            | Automatically generates ID         |
+| `parent_name` | `NOT NULL`                  | Value is compulsory                |
+| `phone`       | `UNIQUE`                    | Duplicate phone not allowed        |
+| `phone`       | `NOT NULL`                  | Phone is compulsory                |
+| `email`       | `UNIQUE`                    | Duplicate email not allowed        |
+| `city`        | `DEFAULT`                   | Delhi if no city is supplied       |
+| `created_at`  | `DEFAULT CURRENT_TIMESTAMP` | Automatically stores creation time |
+
+
+
+
+2. student table
+
+CREATE TABLE student (
+    student_id INT PRIMARY KEY AUTO_INCREMENT,
+    parent_id INT NOT NULL,
+    student_name VARCHAR(100) NOT NULL,
+    class ENUM('1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th') NOT NULL,
+    age INT CHECK (age >= 5 AND age <= 18),
+    admission_date DATE NOT NULL,
+
+
+    FOREIGN KEY (parent_id)
+        REFERENCES parent(parent_id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+
+Here:
+
+parent.parent_id
+       ↓
+student.parent_id
+
+The important part: CASCADE
+ON UPDATE CASCADE
+
+Suppose:
+
+parent_id = 1
+
+is used by 3 students.
+
+If the parent's ID changes from:
+
+1 → 10
+
+then the related students' parent_id will automatically change:
+
+Student 1 → parent_id 10
+Student 2 → parent_id 10
+Student 3 → parent_id 10
+ON DELETE CASCADE
+
+Suppose:
+
+parent_id = 1
+
+has these students:
+
+Student A → parent_id 1
+Student B → parent_id 1
+Student C → parent_id 1
+
+If you execute:
+
+DELETE FROM parent
+WHERE parent_id = 1;
+
+then MySQL automatically deletes:
+
+Parent 1
+   ↓
+Student A
+Student B
+Student C
+
+This is why ON DELETE CASCADE should be used carefully.
+
+
+
+Example Data
+
+First insert parent:
+
+INSERT INTO parent
+(parent_name, phone, email, city)
+VALUES
+('Rajesh Sharma', '9876543210', 'rajesh@gmail.com', 'Jaipur'),
+('Suresh Verma', '9876543211', 'suresh@gmail.com', 'Delhi'),
+('Mahesh Gupta', '9876543212', 'mahesh@gmail.com', 'Mumbai');
+
+Then insert students:
+
+INSERT INTO student
+(parent_id, student_name, class, age, admission_date)
+VALUES
+(1, 'Amit Sharma', '5th', 10, '2026-04-01'),
+(1, 'Rohit Sharma', '8th', 13, '2026-04-02'),
+(2, 'Neha Verma', '6th', 11, '2026-04-03'),
+(3, 'Priya Gupta', '10th', 15, '2026-04-04');
+
+
+
+Notice:
+Parent 1
+   ├── Amit Sharma
+   └── Rohit Sharma
+
+Parent 2
+   └── Neha Verma
+
+Parent 3
+   └── Priya Gupta
+
+
+
+1. INNER JOIN
+Syntax
+
+SELECT column_name(s)
+FROM TableA
+INNER JOIN TableB
+ON TableA.column_name = TableB.column_name;
+
+
+Example
+SELECT
+    p.parent_name,
+    s.student_name,
+    s.class
+FROM parent AS p
+INNER JOIN student AS s
+ON p.parent_id = s.parent_id;
+
+Meaning: Sirf wahi parent aur student records aayenge jinka parent_id match karta hai.
+
+parent                    student
+
+parent_id ─────────────── student.parent_id
+    1   ───────────────────── 1
+    2   ───────────────────── 2
+    3   ───────────────────── 3
+
+
+
+2. LEFT JOIN
+Syntax
+
+SELECT
+    p.parent_name,
+    s.student_name,
+    s.class
+FROM parent AS p
+LEFT JOIN student AS s
+ON p.parent_id = s.parent_id;
+
+Meaning: parent table ke saare records aayenge, aur student table se sirf matching records aayenge.
+
+Agar kisi parent ka koi student nahi hai:
+
+parent_name     student_name
+Rajesh          Amit
+Rajesh          Rohit
+Suresh          Neha
+Mahesh          NULL
+
+
+
+
+3. RIGHT JOIN
+Syntax
+SELECT column_name(s)
+FROM TableA
+RIGHT JOIN TableB
+ON TableA.column_name = TableB.column_name;
+Example
+SELECT
+    p.parent_name,
+    s.student_name,
+    s.class
+FROM parent AS p
+RIGHT JOIN student AS s
+ON p.parent_id = s.parent_id;
+
+Meaning: student table ke saare records aayenge, aur parent table se matching records aayenge.
+
+Agar kisi student ka matching parent nahi hai, to parent columns NULL honge.
+
+Lekin aapke current table mein student.parent_id par Foreign Key + NOT NULL hai, isliye normally aisa unmatched student record create nahi kar paayenge.
+
+
+
+
+
+4. FULL OUTER JOIN
+Conceptual Syntax
+SELECT column_name(s)
+FROM TableA
+FULL OUTER JOIN TableB
+ON TableA.column_name = TableB.column_name;
+Important
+
+MySQL directly FULL OUTER JOIN support nahi karta.
+
+Isliye MySQL mein LEFT JOIN + RIGHT JOIN + UNION use karte hain.
+
+Example
+SELECT
+    p.parent_name,
+    s.student_name,
+    s.class
+FROM parent AS p
+LEFT JOIN student AS s
+ON p.parent_id = s.parent_id
+
+
+UNION
+
+
+SELECT
+    p.parent_name,
+    s.student_name,
+    s.class
+FROM parent AS p
+RIGHT JOIN student AS s
+ON p.parent_id = s.parent_id;
+
+Meaning: Parent aur student dono tables ke saare records include karne ka attempt.
+
+
+
+
+
+
+
+
+
+create database usingjoin;
+use usingjoin;
+
+CREATE TABLE parent (
+    parent_id INT PRIMARY KEY AUTO_INCREMENT,
+    parent_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(15) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    city VARCHAR(100) DEFAULT 'Delhi',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+select * from parent;
+desc parent;
+
+CREATE TABLE student (
+    student_id INT PRIMARY KEY AUTO_INCREMENT,
+    parent_id INT NOT NULL,
+    student_name VARCHAR(100) NOT NULL,
+    class ENUM('1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th') NOT NULL,
+    age INT CHECK (age >= 5 AND age <= 18),
+    admission_date DATE NOT NULL,
+
+    FOREIGN KEY (parent_id)
+        REFERENCES parent(parent_id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+select * from student;
+desc student;
+
+INSERT INTO parent
+(parent_name, phone, email, city)
+VALUES
+('Rajesh Sharma', '9876543210', 'rajesh@gmail.com', 'Jaipur'),
+('Suresh Verma', '9876543211', 'suresh@gmail.com', 'Delhi'),
+('Mahesh Gupta', '9876543212', 'mahesh@gmail.com', 'Mumbai');
+
+select * from parent;
+
+INSERT INTO student
+(parent_id, student_name, class, age, admission_date)
+VALUES
+(1, 'Amit Sharma', '5th', 10, '2026-04-01'),
+(1, 'Rohit Sharma', '8th', 13, '2026-04-02'),
+(2, 'Neha Verma', '6th', 11, '2026-04-03'),
+(3, 'Priya Gupta', '10th', 15, '2026-04-04');
+
+select * from student;
+
+select
+p.parent_id, p.phone, s.student_name, s.class
+from
+student as s join parent as p
+on s.parent_id = p.parent_id;
+
+INSERT INTO parent
+(parent_name, phone, email, city)
+VALUES('Shubham Saini', 9887698876, 'shubham@gmail.com', 'Sikar');
+
+
+select * from student right join parent ON parent.parent_id = student.parent_id;
+
+
+INSERT INTO student
+(parent_id, student_name, class, age, admission_date)
+VALUES
+(10, 'Amit Saini', '7th', 12, '2026-04-01');
+
+select * from student;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+
+
+select *
+from student right join parent
+on student.parent_id = parent.parent_id;
+
+
+SELECT *
+FROM student LEFT JOIN parent
+ON student.parent_id = parent.parent_id
+
+UNION
+
+SELECT *
+FROM student RIGHT JOIN parent
+ON student.parent_id = parent.parent_id;
