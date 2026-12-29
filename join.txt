@@ -534,3 +534,100 @@ join address as a
 on c.address_id = a.address_id
 join country as co
 on a.city_id = co.city_id;
+
+
+
+
+CREATE TABLE person (
+    person_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    age INT
+);
+
+
+CREATE TABLE passport (
+    passport_id INT AUTO_INCREMENT PRIMARY KEY,
+    passport_number VARCHAR(20) UNIQUE,
+    person_id INT UNIQUE,
+
+    FOREIGN KEY (person_id)
+    REFERENCES person(person_id)
+    ON DELETE CASCADE
+);
+
+INSERT INTO person (name, age) VALUES('Rohit', 25),('Madan', 30);
+
+select * from person;
+
+INSERT INTO passport (passport_number, person_id) VALUES ('IND12345', 1), ('IND67890', 2);
+
+select * from passport;
+
+INSERT INTO passport (passport_number, person_id) VALUES ('IND54321', 1);
+
+desc passport;
+
+SELECT *
+FROM person p
+JOIN passport pa
+ON p.person_id = pa.person_id;
+
+SELECT p.person_id, p.name, p.age, pa.passport_number, pa.passport_id
+from person p join passport pa
+on p.person_id=pa.person_id;
+
+
+INSERT INTO passport (passport_number, person_id) VALUES ('IND99999', 1);
+
+
+
+
+CREATE TABLE student (
+    student_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    age INT
+);
+
+drop table student;
+
+desc student;
+
+CREATE TABLE id_card (
+    card_id INT AUTO_INCREMENT PRIMARY KEY,
+    card_number VARCHAR(50) UNIQUE,
+    student_id INT UNIQUE,
+
+    FOREIGN KEY (student_id)
+    REFERENCES student(student_id)
+    ON DELETE CASCADE
+);
+
+INSERT INTO student (name, age) VALUES ('Rohit', 20), ('Madan', 22);
+
+INSERT INTO id_card (card_number, student_id) VALUES ('CARD101', 1), ('CARD102', 2);
+
+SELECT *
+FROM student s
+JOIN id_card i
+ON s.student_id = i.student_id;
+
+
+CREATE TABLE course (
+    course_id INT AUTO_INCREMENT PRIMARY KEY,
+    course_name VARCHAR(100),
+    student_id INT,
+
+    FOREIGN KEY (student_id)
+    REFERENCES student(student_id)
+    ON DELETE CASCADE
+);
+
+INSERT INTO course (course_name, student_id) VALUES ('Python', 1), ('SQL', 1), ('Java', 2);
+
+select * from course;
+
+SELECT *
+FROM student JOIN course
+ON student.student_id = course.student_id;
+
+
