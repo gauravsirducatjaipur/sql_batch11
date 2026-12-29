@@ -353,3 +353,184 @@ UNION
 SELECT *
 FROM student RIGHT JOIN parent
 ON student.parent_id = parent.parent_id;
+
+
+
+
+
+CREATE TABLE country (
+    city_id INT AUTO_INCREMENT PRIMARY KEY,
+    city VARCHAR(50) NOT NULL,
+    country VARCHAR(50) NOT NULL,
+    UNIQUE (city, country)
+);
+
+CREATE TABLE address (
+    address_id INT AUTO_INCREMENT PRIMARY KEY,
+    address VARCHAR(255) NOT NULL,
+    city_id INT NOT NULL,
+    postal_code VARCHAR(20),
+    phone VARCHAR(15) UNIQUE,
+
+    FOREIGN KEY (city_id)
+    REFERENCES country(city_id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+);
+
+
+CREATE TABLE customer (
+    customer_id INT AUTO_INCREMENT PRIMARY KEY,
+
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    age INT CHECK (age >= 18),
+
+    address_id INT NOT NULL,
+
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (address_id)
+    REFERENCES address(address_id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+);
+
+CREATE TABLE payment (
+    payment_id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT NOT NULL,
+    amount DECIMAL(10,2) NOT NULL CHECK (amount > 0),
+    mode VARCHAR(30) NOT NULL,
+    payment_date DATE DEFAULT (CURRENT_DATE),
+
+    FOREIGN KEY (customer_id)
+    REFERENCES customer(customer_id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+);
+
+
+
+-- =========================================
+-- 1. COUNTRY TABLE
+-- =========================================
+
+INSERT INTO country (city, country) VALUES
+('Jaipur', 'India'),
+('Delhi', 'India'),
+('Mumbai', 'India'),
+('Pune', 'India'),
+('Bangalore', 'India'),
+('London', 'United Kingdom'),
+('Manchester', 'United Kingdom'),
+('New York', 'USA'),
+('Los Angeles', 'USA'),
+('Dubai', 'UAE');
+
+
+-- =========================================
+-- 2. ADDRESS TABLE
+-- =========================================
+
+INSERT INTO address (address, city_id, postal_code, phone) VALUES
+('Mansarovar', 1, '302020', '9876543210'),
+('Vaishali Nagar', 1, '302021', '9876543211'),
+('Malviya Nagar', 1, '302017', '9876543212'),
+('Connaught Place', 2, '110001', '9876543213'),
+('Rohini Sector 7', 2, '110085', '9876543214'),
+('Andheri West', 3, '400053', '9876543215'),
+('Bandra East', 3, '400051', '9876543216'),
+('Hinjewadi', 4, '411057', '9876543217'),
+('Kothrud', 4, '411038', '9876543218'),
+('Whitefield', 5, '560066', '9876543219'),
+('Electronic City', 5, '560100', '9876543220'),
+('Oxford Street', 6, 'W1D 1BS', '9876543221'),
+('Deansgate', 7, 'M3 2BW', '9876543222'),
+('Manhattan', 8, '10001', '9876543223'),
+('Downtown Dubai', 10, '00000', '9876543224');
+
+
+-- =========================================
+-- 3. CUSTOMER TABLE
+-- =========================================
+
+INSERT INTO customer (full_name, email, age, address_id) VALUES
+('Rahul Sharma', 'rahul@gmail.com', 25, 1),
+('Priya Verma', 'priya@gmail.com', 28, 2),
+('Amit Kumar', 'amit@gmail.com', 32, 3),
+('Neha Gupta', 'neha@gmail.com', 24, 4),
+('Rohit Singh', 'rohit@gmail.com', 35, 5),
+('Anjali Mehta', 'anjali@gmail.com', 29, 6),
+('Vikas Jain', 'vikas@gmail.com', 42, 7),
+('Sneha Patel', 'sneha@gmail.com', 26, 8),
+('Karan Malhotra', 'karan@gmail.com', 31, 9),
+('Pooja Agarwal', 'pooja@gmail.com', 23, 10),
+('Arjun Reddy', 'arjun@gmail.com', 38, 11),
+('John Smith', 'john@gmail.com', 45, 12),
+('David Wilson', 'david@gmail.com', 33, 13),
+('Emma Johnson', 'emma@gmail.com', 27, 14),
+('Ahmed Khan', 'ahmed@gmail.com', 40, 15);
+
+
+-- =========================================
+-- 4. PAYMENT TABLE
+-- =========================================
+
+INSERT INTO payment (customer_id, amount, mode, payment_date) VALUES
+(1, 2500.00, 'UPI', '2026-01-05'),
+(1, 1500.00, 'Credit Card', '2026-01-15'),
+(2, 3200.00, 'Debit Card', '2026-01-07'),
+(2, 1800.00, 'UPI', '2026-02-10'),
+(3, 5000.00, 'Net Banking', '2026-01-12'),
+(3, 2500.00, 'UPI', '2026-02-15'),
+(4, 1200.00, 'Cash', '2026-01-18'),
+(4, 2200.00, 'Credit Card', '2026-02-20'),
+(5, 4500.00, 'UPI', '2026-01-20'),
+(5, 3500.00, 'Debit Card', '2026-02-25'),
+(6, 2800.00, 'Credit Card', '2026-01-25'),
+(6, 1700.00, 'UPI', '2026-03-05'),
+(7, 6000.00, 'Net Banking', '2026-02-01'),
+(7, 4000.00, 'UPI', '2026-03-10'),
+(8, 1500.00, 'Cash', '2026-02-05'),
+(8, 2500.00, 'Credit Card', '2026-03-15'),
+(9, 5500.00, 'Debit Card', '2026-02-12'),
+(9, 2000.00, 'UPI', '2026-03-20'),
+(10, 1800.00, 'UPI', '2026-02-18'),
+(10, 3200.00, 'Net Banking', '2026-03-25'),
+(11, 7000.00, 'Credit Card', '2026-02-22'),
+(12, 8500.00, 'Debit Card', '2026-03-01'),
+(13, 4500.00, 'UPI', '2026-03-08'),
+(14, 3000.00, 'Credit Card', '2026-03-12'),
+(15, 9500.00, 'Net Banking', '2026-03-18');
+
+
+SELECT 
+    cu.customer_id,
+    cu.full_name,
+    cu.email,
+    a.address,
+    co.city,
+    co.country
+FROM
+customer cu JOIN address a
+    ON cu.address_id = a.address_id
+JOIN country co
+    ON a.city_id = co.city_id;
+
+
+SELECT c.full_name, p.amount, p.mode, p.payment_date, a.address, co.city, co.country
+FROM customer c JOIN payment p
+ON c.customer_id = p.customer_id
+JOIN address a
+ON c.address_id = a.address_id
+JOIN country co
+ON a.city_id = co.city_id;
+
+
+select * from
+customer as c join payment as p
+on c.customer_id = p.customer_id
+join address as a
+on c.address_id = a.address_id
+join country as co
+on a.city_id = co.city_id;
