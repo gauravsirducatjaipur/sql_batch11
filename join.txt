@@ -631,3 +631,59 @@ FROM student JOIN course
 ON student.student_id = course.student_id;
 
 
+DELIMITER //
+
+CREATE PROCEDURE getAllCustomers()
+BEGIN
+    SELECT * FROM customer;
+END //
+
+DELIMITER ;
+
+
+call getAllCustomers();
+
+show tables;
+
+select * from address;
+
+
+DELIMITER //
+
+CREATE PROCEDURE getCustomerById(IN cid INT)
+BEGIN
+    SELECT * FROM customer WHERE customer_id = cid;
+END //
+
+DELIMITER ;
+
+
+call getCustomerById(7);
+
+
+
+DELIMITER //
+
+CREATE PROCEDURE getCustomersByAge(IN customerAge INT)
+BEGIN
+    SELECT * FROM customer WHERE age >= customerAge;
+END //
+
+DELIMITER ;
+
+
+
+call getCustomersByAge(42);
+
+
+DELIMITER //
+
+CREATE PROCEDURE getTotalCustomers(OUT total INT)
+BEGIN
+    SELECT COUNT(*) INTO total FROM customer;
+END //
+
+DELIMITER ;
+
+CALL getTotalCustomers(@result);
+SELECT @result AS total_customers;
